@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+}
+
+.navbar h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.navbar a {
+  color: #fff;
+  margin-left: 25px;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.navbar a:hover {
+  color: #00eaff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  padding: 40px;
+}
+
+/* ===== GLASS CARD ===== */
+.card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* ===== FORM ===== */
+form input, form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+form input {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+form input::placeholder {
+  color: #ddd;
+}
+
+form button {
+  background: #00eaff;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #00bcd4;
+}
+
+/* ===== DASHBOARD GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* ===== TAGS ===== */
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #00eaff;
+  color: #000;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  padding: 14px;
+  text-align: left;
+}
+
+table th {
+  background: rgba(255,255,255,0.15);
+}
+
+table tr {
+  background: rgba(255,255,255,0.08);
+}
+
+table tr:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===== LINKS ===== */
+.link {
+  color: #00eaff;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ===== ANIMATION ===== */
+.fade-slide {
+  animation: fadeSlide 1.2s ease forwards;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== LOGIN SPLIT ===== */
+.login-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.info-text h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.info-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #e0e0e0;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  background: rgba(255,255,255,0.08);
+  font-size: 14px;
+}
+
+/* ===== COUNTERS ===== */
+.counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin: 40px 0;
+}
+
+.counter-card {
+  text-align: center;
+  padding: 30px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+
+.counter-card h3 {
+  font-size: 36px;
+  color: #00eaff;
+}
+
+.counter-card p {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+/* ===== SELECT & TEXTAREA FIX ===== */
+select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Dropdown arrow color fix */
+select option {
+  background: #203a43;
+  color: #fff;
+}
+
+/* Textarea height */
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ===== AI OUTPUT FORMATTING ===== */
+.ai-output {
+  line-height: 1.8;
+  font-size: 15px;
+  color: #f1f1f1;
+}
+
+.ai-output h1,
+.ai-output h2,
+.ai-output h3 {
+  color: #00eaff;
+  margin-top: 25px;
+}
+
+.ai-output ul {
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.ai-output li {
+  margin-bottom: 8px;
+}
+
+/* ===== SIDE PANEL (LARGE, RESPONSIVE) ===== */
+.side-panel {
+  position: fixed;
+  top: 0;
+  right: -65%;          /* hide it completely */
+  width: 65%;           /* take most of the screen */
+  max-width: 900px;     /* but not too huge on big screens */
+  height: 100vh;
+
+  background: rgba(15, 32, 39, 0.98);
+  color: #fff;
+
+  padding: 30px;
+  overflow-y: auto;
+
+  transition: right 0.35s ease;
+  z-index: 1000;
+}
+
+.side-panel.open {
+  right: 0;
+}
+
+/* Close button */
+.close-btn {
+  font-size: 28px;
+  cursor: pointer;
+  float: right;
+  margin-bottom: 10px;
+}
+.chart-container {
+  margin: 30px 0;
+}

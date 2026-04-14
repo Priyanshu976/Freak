@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Policy | Policy Pulse AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <h1>Policy Pulse AI</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/upload_policy">Upload Policy</a>
+
+            {% if session['role'] == 'admin' %}
+                <a href="/admin">Admin Panel</a>
+            {% endif %}
+
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+
+        <h2>Upload Policy Document</h2>
+        <p style="margin: 10px 0 25px;">
+            Upload a policy document (PDF or TXT) for AI-based analysis.
+        </p>
+
+        <div class="card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter Policy Title"
+                    required
+                >
+
+                <input
+                    type="file"
+                    name="policy_file"
+                    accept=".pdf,.txt"
+                    required
+                >
+
+                <button type="submit">
+                    Upload & Analyze Policy
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

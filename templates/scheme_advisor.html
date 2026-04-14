@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Government Scheme Advisor</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+
+<div class="navbar">
+  <h1>Policy Pulse AI</h1>
+  <div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/scheme-advisor">AI Scheme Advisor</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🏛️ AI Government Scheme Advisor</h2>
+    <p>Get personalized government scheme recommendations using AI.</p>
+
+    <form method="POST">
+
+      <input type="number" name="age" placeholder="Your Age" required>
+
+      <select name="gender" required>
+        <option value="">Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <input type="text" name="income" placeholder="Monthly Income (₹)" required>
+
+      <select name="occupation" required>
+        <option value="">Occupation</option>
+        <option>Student</option>
+        <option>Farmer</option>
+        <option>Business Owner</option>
+        <option>Job Seeker</option>
+        <option>Government Employee</option>
+        <option>Private Employee</option>
+        <option>Homemaker</option>
+      </select>
+
+      <input type="text" name="state" placeholder="State / UT" required>
+
+      <select name="area_type" required>
+        <option>Urban</option>
+        <option>Rural</option>
+      </select>
+
+      <textarea name="need" placeholder="What kind of help do you need?" required></textarea>
+
+      <button type="submit">✨ Find Suitable Schemes</button>
+    </form>
+  </div>
+
+  {% if advice %}
+  <div class="card">
+    <h2>📋 Recommended Schemes</h2>
+    <div class="ai-output">
+        {{ advice | safe }}
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+
+<div class="footer">
+  © 2026 Policy Pulse AI | Developed by Priyanshu Gajghate
+</div>
+
+</body>
+</html>

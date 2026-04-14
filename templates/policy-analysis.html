@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Policy Analysis | Policy Pulse AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="navbar">
+  <h1>Policy Pulse AI</h1>
+  <div>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/policy-analysis">Policy Analysis</a>
+    <a href="/logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+
+  <h2>📊 Policy Analysis</h2>
+
+  <!-- LIST VIEW -->
+  <div class="card">
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Policy Title</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+
+      {% for p in policies %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ p[1] }}</td>
+        <td>{{ p[2].strftime("%d %b %Y, %H:%M") }}</td>
+        <td>
+          <button onclick="openPanel({{ p[0] }})">View</button>
+          <form action="/policy-analysis/delete/{{ p[0] }}" method="POST" style="display:inline;">
+            <button onclick="return confirm('Delete this analysis?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+</div>
+
+<!-- SIDE PANEL -->
+<div id="sidePanel" class="side-panel">
+  <span class="close-btn" onclick="closePanel()">×</span>
+  <div id="panelContent">
+    <p>Select a policy to view analysis.</p>
+  </div>
+  <div id="panelContent">
+    <h2 id="policyTitle"></h2>
+
+    <div class="chart-container">
+      <canvas id="sentimentChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="impactChart"></canvas>
+    </div>
+
+    <div id="analysisText"></div>
+  </div>
+</div>
+
+</body>
+</html>

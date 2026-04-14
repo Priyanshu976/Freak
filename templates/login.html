@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Policy Pulse AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <h1>Policy Pulse AI</h1>
+        <div>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container login-layout">
+
+        <!-- ===== LEFT: INFO SECTION ===== -->
+        <div class="info-text fade-slide">
+            <h2>Understand Policies. Instantly.</h2>
+
+            <p>
+                Government and organizational policies are often lengthy and complex,
+                making them difficult for common citizens to understand.
+            </p>
+
+            <p>
+                <strong>Policy Pulse AI</strong> uses Artificial Intelligence and Natural
+                Language Processing to analyze policy documents, generate summaries,
+                detect sentiment, and identify impact areas.
+            </p>
+
+            <p>
+                Our platform bridges the gap between policymakers and citizens by
+                transforming complex policy text into meaningful insights.
+            </p>
+        </div>
+
+        <!-- ===== RIGHT: LOGIN CARD ===== -->
+        <div class="card fade-slide">
+            <h2>Welcome Back 👋</h2>
+            <p style="margin: 10px 0 25px;">
+                Login to access your policy insights
+            </p>
+
+            <form method="POST">
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <p style="margin-top: 20px; text-align: center;">
+                New here?
+                <a class="link" href="/register">Create an account</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        © 2026 Policy Pulse AI | Developed by Priyanshu Gajghate
+    </div>
+
+</body>
+</html>

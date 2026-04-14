@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Policy Pulse AI</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <div class="navbar">
+        <h1>Policy Pulse AI</h1>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/upload_policy">Upload Policy</a>
+
+            {% if session['role'] == 'admin' %}
+                <a href="/admin">Admin Panel</a>
+            {% endif %}
+
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+
+        <h2>Welcome to Policy Pulse AI</h2>
+        <p style="margin: 15px 0 30px;">
+            Analyze government and organizational policies using Artificial Intelligence
+        </p>
+
+        <!-- ===== COUNTERS ===== -->
+        <div class="counters">
+
+        <div class="counter-card">
+            <h3 class="count" data-target="{{ data|length }}">0</h3>
+            <p>Total Policies</p>
+        </div>
+
+        <div class="counter-card">
+            <h3 class="count" data-target="{{ data | selectattr(2,'equalto','POSITIVE') | list | length }}">0</h3>
+            <p>Positive Policies</p>
+        </div>
+
+        <div class="counter-card">
+            <h3 class="count" data-target="{{ data | selectattr(2,'equalto','NEGATIVE') | list | length }}">0</h3>
+            <p>Negative Policies</p>
+        </div>
+
+        <div class="counter-card">
+            <h3 class="count" data-target="{{ data | selectattr(2,'equalto','NEUTRAL') | list | length }}">0</h3>
+            <p>Neutral Policies</p>
+        </div>
+
+        </div>
+
+
+        <!-- ===== ACTION CARDS ===== -->
+        <div class="grid">
+
+            <!-- Upload Policy -->
+            <div class="card">
+                <h3>📄 Upload Policy</h3>
+                <p>
+                    Upload policy documents in PDF or TXT format and let AI analyze them.
+                </p>
+                <br>
+                <a class="link" href="/upload_policy">Go to Upload</a>
+            </div>
+
+            <!-- View Analysis -->
+            <div class="card">
+                <h3>📊 Policy Analysis</h3>
+                <p>
+                    View summaries, sentiment analysis, keywords, and impact areas.
+                </p>
+                <br>
+                <a class="link" href="/policy-analysis">View Analysis</a>
+            </div>
+
+            <!-- AI Advisor Gemini -->
+            <div class="card">
+                <h3>🧠 AI Government Scheme Advisor</h3>
+                <p>Get personalized government scheme recommendations using AI.</p>
+                <br>
+                <a class="link" href="/scheme-advisor">Open Advisor</a>
+            </div>
+
+
+            <!-- Admin Card (Only for Admin) -->
+            {% if session['role'] == 'admin' %}
+            <div class="card">
+                <h3>🛠 Admin Panel</h3>
+                <p>
+                    Manage users, approve policies, and monitor system activity.
+                </p>
+                <br>
+                <a class="link" href="/admin">Open Admin Panel</a>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        © 2026 Policy Pulse AI | Developed by Priyanshu Gajghate
+    </div>
+</body>
+</html>
